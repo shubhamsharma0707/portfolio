@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { email, projects } from '../content/projects';
 import { BrandMark, Icon } from './Icon';
 import { ProjectArt } from './ProjectArt';
-import { ProjectRibbon } from './ProjectRibbon';
 import '../styles/portfolio.css';
+
+const ProjectRibbon = lazy(() => import('./ProjectRibbon').then((module) => ({ default: module.ProjectRibbon })));
 
 const sections = [
   { id: 'home', label: 'Home', tag: 'Devices' },
@@ -270,6 +271,15 @@ export default function Portfolio() {
   const active = useCurrentSection();
   const [copyStatus, setCopyStatus] = useState('');
   const [selected, setSelected] = useState(0);
+  const [showProjectRibbon, setShowProjectRibbon] = useState(() => window.matchMedia('(min-width: 761px)').matches);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 761px)');
+    const update = () => setShowProjectRibbon(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   async function copyEmail() {
     try {
@@ -403,7 +413,11 @@ export default function Portfolio() {
             <SectionHeading label="Selected projects" title="Explore the projects.">
               A collection of applications, AI systems and team projects.
             </SectionHeading>
-            <ProjectRibbon onSelect={setSelected} />
+            {showProjectRibbon && (
+              <Suspense fallback={null}>
+                <ProjectRibbon onSelect={setSelected} />
+              </Suspense>
+            )}
             <ProjectExplorer selected={selected} setSelected={setSelected} />
           </div>
         </section>
