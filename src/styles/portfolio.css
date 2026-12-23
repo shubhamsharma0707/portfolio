@@ -927,9 +927,7 @@ body { margin: 0; background: #141415; }
   .project-tabs button,
   .project-feature,
   .explorer-controls button,
-  .primary-action,
   .quiet-action,
-  .contact-actions a,
   .pm-fallback button,
   .portfolio-footer,
   table,
@@ -948,8 +946,9 @@ body { margin: 0; background: #141415; }
 }
 
 .portfolio-app .project-tabs button[aria-pressed="true"],
-.portfolio-app .primary-action {
-  background-color: rgba(245, 247, 250, 0.88);
+.portfolio-app .hero-actions .primary-action,
+.portfolio-app .contact-actions .primary-action {
+  background-color: var(--accent);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
 }
