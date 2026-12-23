@@ -7,7 +7,7 @@ const Experience = lazy(() => import('./Experience'));
 
 const path = window.location.pathname.replace(/\/$/, '');
 const isExperience = path === '/experience';
-const isStudio = path === '/studio';
+const isStudio = path === '' || path === '/studio';
 const fallbackBg = isExperience ? '#070707' : isStudio ? '#151516' : '#141415';
 
 createRoot(document.getElementById('root')!).render(
