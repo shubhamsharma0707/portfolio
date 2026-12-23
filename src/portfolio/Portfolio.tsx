@@ -272,10 +272,21 @@ export default function Portfolio() {
   const [copyStatus, setCopyStatus] = useState('');
   const [selected, setSelected] = useState(0);
   const [showProjectRibbon, setShowProjectRibbon] = useState(() => window.matchMedia('(min-width: 761px)').matches);
+  const [showBackgroundVideo, setShowBackgroundVideo] = useState(() =>
+    window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches,
+  );
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 761px)');
     const update = () => setShowProjectRibbon(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+    const update = () => setShowBackgroundVideo(media.matches);
     update();
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
@@ -295,7 +306,9 @@ export default function Portfolio() {
 
   return (
     <div className="portfolio-app">
-      <video className="bg-video" src="/background.mp4" autoPlay muted loop playsInline aria-hidden="true" />
+      {showBackgroundVideo && (
+        <video className="bg-video" src="/background.mp4" autoPlay muted loop playsInline aria-hidden="true" />
+      )}
       <Header active={active} />
       <main>
         <section id="home" className="portfolio-hero" data-space-scene>
