@@ -15,8 +15,6 @@ const sections = [
   { id: 'contact', label: 'Contact', tag: 'Connect' },
 ];
 
-const isEmbedded = new URLSearchParams(window.location.search).has('embed');
-
 const skills = [
   {
     icon: 'code',
@@ -286,7 +284,7 @@ export default function Portfolio() {
   const currentNum = String(active + 1).padStart(2, '0');
 
   return (
-    <div className={'portfolio-app' + (isEmbedded ? ' is-embedded' : '')}>
+    <div className="portfolio-app">
       <video className="bg-video" src="/background.mp4" autoPlay muted loop playsInline aria-hidden="true" />
       <Header active={active} />
       <main>
