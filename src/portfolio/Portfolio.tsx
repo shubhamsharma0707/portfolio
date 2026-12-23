@@ -273,7 +273,7 @@ function ProjectExplorer({
   );
 }
 
-export default function Portfolio() {
+export default function Portfolio({ transitionIn = false }: { transitionIn?: boolean } = {}) {
   const active = useCurrentSection();
   const [copyStatus, setCopyStatus] = useState('');
   const [selected, setSelected] = useState(0);
@@ -311,7 +311,7 @@ export default function Portfolio() {
   const currentNum = String(active + 1).padStart(2, '0');
 
   return (
-    <div className="portfolio-app">
+    <div className={'portfolio-app' + (transitionIn ? ' portfolio-app--enter' : '')}>
       {showBackgroundVideo && (
         <video className="bg-video" src="/background.mp4" autoPlay muted loop playsInline aria-hidden="true" />
       )}

@@ -149,7 +149,7 @@ function BadgeMarkup({ isMobile = false }: { isMobile?: boolean }) {
   );
 }
 
-export default function LaptopDive() {
+export default function LaptopDive({ onPortfolioOpen }: { onPortfolioOpen?: () => void } = {}) {
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const plateRef = useRef<HTMLImageElement>(null);
@@ -538,6 +538,9 @@ export default function LaptopDive() {
         // Refresh mobile ticket height measurements
         if (isMobile()) place('case');
       }, RM ? 0 : 500);
+
+      // Once the lid is open, hand off to the portfolio as the full-screen page.
+      setTimeout(() => onPortfolioOpen?.(), RM ? 0 : 700);
     }
 
     function toCase() {
@@ -545,6 +548,7 @@ export default function LaptopDive() {
       setPopover(null);
       busyRef.current = true;
       document.body.classList.add('busy');
+      void import('../portfolio/Portfolio');
 
       // Load the portfolio while the laptop lid opens
       setIframeSrc('/portfolio');
