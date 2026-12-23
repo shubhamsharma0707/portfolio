@@ -20,13 +20,13 @@ const skills = [
     icon: 'code',
     title: 'Frontend',
     text: 'Interfaces that stay clear on every screen.',
-    tags: ['React', 'Web development'],
+    tags: ['React', 'TypeScript', 'Vite'],
   },
   {
     icon: 'layers',
     title: 'Backend & data',
     text: 'Servers, APIs and the data layer behind them.',
-    tags: ['Node.js', 'Express', 'Python', 'FastAPI', 'Firestore', 'Supabase Postgres'],
+    tags: ['Node.js', 'Express', 'Python', 'FastAPI', 'Socket.io', 'Firestore', 'Supabase Postgres'],
   },
   {
     icon: 'orbit',
@@ -53,7 +53,7 @@ const work = [
     icon: 'layers',
     title: 'Web studio',
     text: 'Co-founder and lead developer at Direct Dine, where clients preview site styles for their industry.',
-    tags: ['Direct Dine', 'Web development'],
+    tags: ['Direct Dine', 'React', 'Node.js', 'Vite'],
   },
 ];
 
