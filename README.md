@@ -1,6 +1,6 @@
 # Shubham Sharma portfolio
 
-The interactive portfolio runs in the browser. Messages remain in memory and reset when the page reloads.
+The interactive portfolio runs in the browser. Messages remain in memory and reset when the page reloads. The studio landing page is available at `/studio`, and the portfolio is available at `/` and `/portfolio`.
 
 ## Local development
 

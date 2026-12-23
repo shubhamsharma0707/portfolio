@@ -117,6 +117,9 @@ function Header({ active }: { active: number }) {
           <a className="plain-nav-link" href="/plain" onClick={() => setMenuOpen(false)}>
             Plain version
           </a>
+          <a className="studio-nav-link" href="/studio" onClick={() => setMenuOpen(false)}>
+            Studio
+          </a>
           <a className="mobile-contact" href="#contact" onClick={() => setMenuOpen(false)}>
             Contact
           </a>
