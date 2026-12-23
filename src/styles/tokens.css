@@ -1,0 +1,37 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/archivo-latin-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #000000;
+  --yellow: #FFD400;
+  --white: #FFFFFF;
+  --grey: #8E8E8E;
+  --line: #2B2B2B;
+  --red: #FF4A2E;
+  --t-small: 450 14px/20px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-body: 400 17px/28px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-lead: 500 21px/32px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-title: 700 30px/36px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-message: 800 52px/56px Archivo, "Arial Narrow", Arial, sans-serif;
+  --page-margin: 64px;
+  --gutter: 24px;
+}
+
+@media (max-width: 759px) {
+  :root {
+    --page-margin: 20px;
+    --gutter: 16px;
+    --t-small: 450 13px/20px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-body: 400 16px/24px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-lead: 500 19px/28px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-title: 700 26px/32px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-message: 800 32px/36px Archivo, "Arial Narrow", Arial, sans-serif;
+  }
+}

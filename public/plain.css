@@ -1,0 +1,54 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/archivo-latin-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #000000;
+  --yellow: #FFD400;
+  --white: #FFFFFF;
+  --grey: #8E8E8E;
+  --line: #2B2B2B;
+  --red: #FF4A2E;
+  --t-small: 450 14px/20px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-body: 400 17px/28px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-lead: 500 21px/32px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-title: 700 30px/36px Archivo, "Arial Narrow", Arial, sans-serif;
+  --t-message: 800 52px/56px Archivo, "Arial Narrow", Arial, sans-serif;
+  --page-margin: 64px;
+  --gutter: 24px;
+}
+
+@media (max-width: 759px) {
+  :root {
+    --page-margin: 20px;
+    --gutter: 16px;
+    --t-small: 450 13px/20px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-body: 400 16px/24px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-lead: 500 19px/28px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-title: 700 26px/32px Archivo, "Arial Narrow", Arial, sans-serif;
+    --t-message: 800 32px/36px Archivo, "Arial Narrow", Arial, sans-serif;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--black); color: var(--white); }
+body { margin: 0; font: var(--t-body); }
+.plain-page { width: calc(100% - 2 * var(--page-margin)); max-width: 800px; margin: auto; padding-block: 64px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font: var(--t-title); font-stretch: 112%; }
+h3 { font: var(--t-lead); font-weight: 700; }
+p { max-width: 58ch; overflow-wrap: anywhere; }
+.muted { color: var(--grey); }
+header, section, footer, article { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+section, footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; }
+article + article { border-top: 1px solid var(--line); padding-top: 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; }
+a { color: var(--white); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+@media (max-width: 759px) { .plain-page { padding-block: 40px; } }

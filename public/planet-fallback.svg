@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop stop-color="#e5c158" stop-opacity="0.18"/>
+      <stop offset="0.65" stop-color="#5c4d23" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#070707" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="surface" x1="0.1" y1="0.1" x2="0.85" y2="0.95">
+      <stop stop-color="#e8d084"/>
+      <stop offset="0.22" stop-color="#8c7538"/>
+      <stop offset="0.48" stop-color="#332e22"/>
+      <stop offset="0.74" stop-color="#191815"/>
+      <stop offset="1" stop-color="#090908"/>
+    </linearGradient>
+    <radialGradient id="shade" cx="0.28" cy="0.26" r="0.82">
+      <stop stop-color="#f3e09f" stop-opacity="0.18"/>
+      <stop offset="0.46" stop-color="#090908" stop-opacity="0"/>
+      <stop offset="0.84" stop-color="#070707" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#e5c158" stop-opacity="0.42"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#2b2820" stop-opacity="0.2"/>
+      <stop offset="0.28" stop-color="#cbb474" stop-opacity="0.7"/>
+      <stop offset="0.62" stop-color="#8c7c52" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#1d1b16" stop-opacity="0.15"/>
+    </linearGradient>
+    <clipPath id="sphere">
+      <circle cx="520" cy="340" r="205"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="520" cy="340" rx="340" ry="300" fill="url(#halo)"/>
+  <g transform="rotate(-17 520 340)" fill="none" stroke="url(#ring)">
+    <ellipse cx="520" cy="340" rx="350" ry="104" stroke-width="28" opacity="0.45"/>
+    <ellipse cx="520" cy="340" rx="368" ry="110" stroke-width="1.5" opacity="0.5"/>
+    <ellipse cx="520" cy="340" rx="330" ry="96" stroke-width="2" opacity="0.65"/>
+  </g>
+  <g clip-path="url(#sphere)">
+    <circle cx="520" cy="340" r="205" fill="url(#surface)"/>
+    <g fill="none" transform="rotate(-10 520 340)" opacity="0.42">
+      <path d="M270 210 Q420 182 540 214 T800 206 M270 270 Q410 245 530 276 T800 264 M270 330 Q420 308 540 334 T800 322 M270 390 Q410 370 530 396 T800 382 M270 450 Q420 426 540 454 T800 442" stroke="#dfc676" stroke-width="12"/>
+      <path d="M270 240 Q410 216 535 244 T800 236 M270 300 Q410 278 535 304 T800 296 M270 360 Q410 340 535 364 T800 356 M270 420 Q410 398 535 424 T800 416" stroke="#1f1c14" stroke-width="8"/>
+    </g>
+    <circle cx="520" cy="340" r="205" fill="url(#shade)"/>
+  </g>
+  <g transform="rotate(-17 520 340)" fill="none" stroke="url(#ring)">
+    <path d="M170 340 A350 104 0 0 0 870 340" stroke-width="28" opacity="0.72"/>
+    <path d="M152 340 A368 110 0 0 0 888 340" stroke-width="1.5" opacity="0.6"/>
+  </g>
+  <circle cx="775" cy="195" r="18" fill="#1b1a17" stroke="#e5c158" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="245" cy="485" r="8" fill="#2c2920" stroke="#e5c158" stroke-opacity="0.35" stroke-width="1"/>
+</svg>
