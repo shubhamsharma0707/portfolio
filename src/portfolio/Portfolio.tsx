@@ -397,6 +397,11 @@ export default function Portfolio({ transitionIn = false }: { transitionIn?: boo
                   </div>
                 </div>
               </div>
+              <div className="about-actions">
+                <a className="primary-action" href="/about.html">
+                  Explore About <Icon name="arrow" width={17} height={17} />
+                </a>
+              </div>
             </div>
           </div>
         </section>

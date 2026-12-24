@@ -131,6 +131,14 @@
     .contact-btn:hover { opacity: 0.9; }
     .contact-btn:active { opacity: 0.75; }
 
+    .about-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
     /* Hero portrait with magnet */
     .hero-portrait-wrap {
       position: absolute;
@@ -628,7 +636,10 @@ html,body{overflow-x:clip}
           <p class="about-text" id="animatedText"></p>
         </div>
         <div class="fade-in" style="--fade-y: 20px;" data-delay="300">
-          <a href="#contact" class="contact-btn">Contact Me</a>
+          <div class="about-actions">
+            <a href="#contact" class="contact-btn">Contact Me</a>
+            <a href="/about.html" class="contact-btn">Explore About</a>
+          </div>
         </div>
       </div>
     </section>

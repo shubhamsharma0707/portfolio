@@ -408,6 +408,11 @@ body { margin: 0; background: #141415; }
   margin-top: 34px;
 }
 
+.about-actions {
+  display: flex;
+  margin-top: 24px;
+}
+
 .fact-card, .activity-card, .work-row, .skill-card {
   border: 1px solid var(--border);
   border-radius: 12px;
