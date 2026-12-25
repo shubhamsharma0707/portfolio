@@ -75,7 +75,13 @@ body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);-webkit-font
 .detail-copy .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
 .detail-copy h3{font-size:clamp(34px,5vw,66px);font-weight:300;line-height:1;margin:12px 0 18px}
 .detail-copy p{font-size:clamp(15px,1.25vw,19px);line-height:1.65;opacity:.84;max-width:54ch}
-.detail-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:23px 0 28px;font-size:12px;letter-spacing:.07em;opacity:.72}
+.detail-flow{margin-top:16px;padding:12px 15px;border-left:2px solid rgba(246,236,242,.5);border-radius:0 10px 10px 0;background:rgba(246,236,242,.055)}
+.detail-flow h4{margin:0 0 5px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.62}
+.detail-flow p{font-size:clamp(13px,1vw,15px);line-height:1.55;opacity:.78}
+.detail-meta{display:grid;gap:9px;margin:18px 0 24px;font-size:12px;line-height:1.5;opacity:.76}
+.detail-meta span{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px}
+.detail-meta strong{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.detail-meta i{font-style:normal}
 .detail-actions{display:flex;flex-wrap:wrap;gap:12px}
 .detail-link,.detail-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid rgba(246,236,242,.55);border-radius:99px;color:var(--ink);background:rgba(246,236,242,.08);font:inherit;text-decoration:none;cursor:pointer;transition:background .2s}
 .detail-link:hover,.detail-close:hover{background:rgba(246,236,242,.2)}
@@ -127,7 +133,8 @@ body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);-webkit-font
       <p class="eyebrow" id="detail-kind"></p>
       <h3 id="detail-title"></h3>
       <p id="detail-about"></p>
-      <div class="detail-meta"><span id="detail-stack"></span><span id="detail-role"></span></div>
+      <div class="detail-flow"><h4>How it works</h4><p id="detail-flow"></p></div>
+      <div class="detail-meta"><span><strong>Built with</strong><i id="detail-stack"></i></span><span><strong>My role</strong><i id="detail-role"></i></span></div>
       <div class="detail-actions"><a class="detail-link" id="detail-link" target="_blank" rel="noopener noreferrer" hidden>Open live project ↗</a><button class="detail-close" type="button" id="close-detail-bottom">Back to projects</button></div>
     </div>
   </article>
@@ -251,12 +258,13 @@ body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);-webkit-font
 (() => {
   const statueImage = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_092859_29381ed5-b5f0-4343-8606-3fc0734faea9.png&w=2048&q=85';
   const projects = [
-    {name:'Delulu',kind:'Personal project',about:'A college social platform designed to help students meet, build connections and chat with one another in real time.',stack:'Node.js · Express · Firestore · Supabase',role:'Founder and developer'},
-    {name:'RISHI',kind:'Multi-agent AI',about:'An AI system where Chanakya plans, Kavach checks, and Engineer works through the task as a coordinated team of agents.',stack:'Multi-agent AI',role:'Builder'},
-    {name:'Office Hours',kind:'Hackathon winner',about:'Prof. Mug is an AI teacher built to help students get explanations and practice. The project won first place at Caffeine and Code.',stack:'EdTech · AI',role:'Team Prayas',href:'https://office-hours-site.onrender.com'},
-    {name:'VAYA',kind:'Personal project',about:'A local agent controller for Mac that lets an AI work with desktop tools through a TCP protocol and asks for confirmation before changes.',stack:'Python · asyncio · Claude API',role:'Builder'},
-    {name:'DocSentry',kind:'Hackathon project',about:'A tool that checks whether project documentation has fallen behind the code, helping teams keep their docs useful as software changes.',stack:'Python · FastAPI · React · Ollama',role:'Team of four'},
-    {name:'Direct Dine',kind:'Client work',about:'A website platform where restaurant clients can preview templates for their industry before moving into a custom build.',stack:'React · Node.js · Vite',role:'Co-founder · lead developer',href:'https://directdine-web.vercel.app/'}
+    {name:'Delulu',kind:'Personal project',about:'A college social platform for meeting peers and keeping conversations going through real-time chat.',flow:'Students connect with other people on campus and continue the conversation in live chat. The app is backed by a Node.js and Express server with Firestore and Supabase Postgres.',stack:'Node.js · Express · Firestore · Supabase Postgres',role:'Founder and developer'},
+    {name:'RISHI',kind:'Multi-agent AI',about:'An AI system that splits a request across specialist agents, so planning, checking and doing the work have distinct roles.',flow:'Chanakya plans the task, Kavach reviews it, and Engineer works through it. Their roles coordinate to produce one result.',stack:'Multi-agent AI',role:'Builder'},
+    {name:'Office Hours',kind:'Hackathon winner',about:'Prof. Mug is an AI teacher that helps students get explanations and practice working through questions.',flow:'A student asks Prof. Mug a question, gets a teacher-style explanation, then uses it to practice. Built with Team Prayas; the project won first place at Caffeine and Code.',stack:'AI · Education technology',role:'Team Prayas',href:'https://office-hours-site.onrender.com'},
+    {name:'VAYA',kind:'Personal project',about:'A local controller for Mac that gives an AI access to desktop tools while keeping the user in control of changes.',flow:'The AI routes a task through VAYA’s TCP protocol to one of its local connectors. When an action would change something, VAYA asks for confirmation first.',stack:'Python · asyncio · Claude API · TCP · 8 connectors',role:'Builder'},
+    {name:'DocSentry',kind:'Hackathon project',about:'A documentation checker that helps teams catch when project docs no longer match the code.',flow:'As code evolves, DocSentry compares it with the related documentation and points out sections that may be stale, so the team can review and update them.',stack:'Python · FastAPI · React · Ollama',role:'Team of four'},
+    {name:'Direct Dine',kind:'Client work',about:'A restaurant website platform that lets clients preview an industry-specific design direction before a custom site is built.',flow:'Clients browse a template that fits their restaurant, choose the direction they like, and move into a custom website build.',stack:'React · Node.js · Vite',role:'Co-founder · lead developer',href:'https://directdine-web.vercel.app/'},
+    {name:'Dineo Campus',kind:'Campus ordering',about:'A campus canteen ordering app that lets students order ahead and avoid waiting in the regular queue.',flow:'Students place their canteen order before they arrive, then collect it when it is ready. Built as a team project.',stack:'Campus food ordering',role:'Team project',href:'https://app.dineo.co.in'}
   ];
   const showcase = document.getElementById('oasis');
   const gallery = document.getElementById('project-gallery');
@@ -264,6 +272,7 @@ body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);-webkit-font
   const count = document.getElementById('project-count');
   let page = 0;
   let lastTrigger = null;
+  const pageCount = Math.ceil(projects.length / 3);
 
   function render() {
     const start = page * 3;
@@ -274,7 +283,7 @@ body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);-webkit-font
         <span class="project-name">${project.name}</span><span class="project-kind">${project.kind}</span>
       </button>`;
     }).join('');
-    count.textContent = `${String(start + 1).padStart(2,'0')}—${String(start + 3).padStart(2,'0')}`;
+    count.textContent = `${String(start + 1).padStart(2,'0')}—${String(Math.min(start + 3, projects.length)).padStart(2,'0')}`;
   }
 
   function openProject(index, trigger) {
@@ -286,6 +295,7 @@ body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);-webkit-font
     document.getElementById('detail-kind').textContent = project.kind;
     document.getElementById('detail-title').textContent = project.name;
     document.getElementById('detail-about').textContent = project.about;
+    document.getElementById('detail-flow').textContent = project.flow;
     document.getElementById('detail-stack').textContent = project.stack;
     document.getElementById('detail-role').textContent = project.role;
     const link = document.getElementById('detail-link');
@@ -302,8 +312,8 @@ body{font-family:"Montserrat",system-ui,sans-serif;color:var(--ink);-webkit-font
     if (lastTrigger) lastTrigger.focus({preventScroll:true});
   }
 
-  document.getElementById('previous-projects').addEventListener('click', () => { page = (page + 1) % 2; render(); });
-  document.getElementById('next-projects').addEventListener('click', () => { page = (page + 1) % 2; render(); });
+  document.getElementById('previous-projects').addEventListener('click', () => { page = (page + pageCount - 1) % pageCount; render(); });
+  document.getElementById('next-projects').addEventListener('click', () => { page = (page + 1) % pageCount; render(); });
   gallery.addEventListener('click', event => {
     const card = event.target.closest('[data-project]');
     if (card) openProject(Number(card.dataset.project), card);
