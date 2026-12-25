@@ -129,7 +129,7 @@ function BadgeMarkup({ isMobile = false }: { isMobile?: boolean }) {
         <div className="ph" />
         <div className="row">
           <span>NAME</span>
-          <b>S. SHARMA</b>
+          <b>Shubham Sharma</b>
         </div>
         <div className="row">
           <span>FOCUS</span>
