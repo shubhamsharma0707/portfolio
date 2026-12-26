@@ -14,8 +14,10 @@ export const projects: Project[] = [
     plain: ['RISHI is a multi-agent AI system that divides a job between agents.', 'Its agents include Chanakya, Kavach and Engineer.'] },
   { id: 'vaya', name: 'VAYA', lead: 'A local agent controller for Mac that asks before it changes anything.', instruction: 'An agent wants to add an exclamation mark. Allow it?', detail: 'Own TCP protocol, asyncio server, eight connectors, Claude API tool use.',
     plain: ['VAYA is a local agent controller for Mac that asks before making changes.', 'It uses its own TCP protocol and an asyncio server.'], stack: 'Python asyncio, Claude API tool use, eight connectors' },
-  { id: 'docsentry', name: 'DocSentry', lead: 'Your code changed. Did your docs?', instruction: 'Change a word in your message.', detail: 'Team project of four. Python, FastAPI, React, Ollama.',
-    plain: ['DocSentry helps track changes between code and documentation.', 'A team of four built it.'], stack: 'Python, FastAPI, React, Ollama' },
+  { id: 'valueguard', name: 'ValueGuard', lead: 'A real estate valuation tool that surfaces pricing gaps across Indian cities.', instruction: 'Compare market rates with circle rates.', detail: 'Adjust property age, metro distance, and speculation assumptions to see a transparent valuation breakdown. Includes multi-zone comparison, a city heatmap, and affordability estimates.',
+    plain: ['ValueGuard compares government circle rates with estimated market rates to help assess property pricing.', 'Explore zone comparisons, valuation factors, city heatmaps, and loan affordability.'], stack: 'Real estate valuation, zone risk analysis, affordability planning', links: [
+    { label: 'Live site', href: 'https://valueguard.onrender.com/' },
+  ] },
   { id: 'office-hours', name: 'Office Hours', lead: 'Prof. Mug, an AI teacher. First place at Caffeine and Code with team Prayas.', instruction: 'Ask Prof. Mug about your message.',
     plain: ['Office Hours features Prof. Mug, an AI teacher.', 'It took first place at Caffeine and Code with team Prayas.'], links: [
     { label: 'Live site', href: 'https://office-hours-site.onrender.com' },
